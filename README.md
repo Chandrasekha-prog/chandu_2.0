@@ -51,3 +51,21 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 If you host `index.html` on Vercel (`https://chandu-six.vercel.app`) and `backend/` on Render / Railway / Hugging Face Spaces / Cloud Run:
 1. Set `GROQ_API_KEY` and `ALLOWED_ORIGINS=https://chandu-six.vercel.app` on the backend host.
 2. Change `RAG_API_URL` in `index.html` to `'https://your-rag-backend-url/api/chat'`.
+
+## Deploying Everything on Vercel (Recommended)
+
+Zero-dependency Python serverless functions in `api/` run **Julie RAG** (all **81 chunks** from `api/chunks.json`: 68 PDF + 13 portfolio HTML, retrieved with Okapi BM25 + Groq `openai/gpt-oss-120b`) and the **Gmail SMTP contact form** right alongside `index.html` on a single Vercel URL — no `torch` or `chromadb` required at runtime.
+
+1. Go to https://vercel.com/new and import **`Chandrasekha-prog/chandu_2.0`** (Framework Preset: **Other**).
+2. Add these **Environment Variables** in Vercel:
+   - `GROQ_API_KEY` — your Groq API key
+   - `SMTP_USER` — `teluguchandrasekhar04@gmail.com`
+   - `SMTP_PASSWORD` — your Google App Password
+   - *(Optional)* `CONTACT_TO_EMAIL=teluguchandrasekhar04@gmail.com`, `GROQ_MODEL=openai/gpt-oss-120b`, `TOP_K=4`
+3. Click **Deploy**.
+   - Portfolio UI: `https://<your-project>.vercel.app/`
+   - Health check: `https://<your-project>.vercel.app/api/health`
+   - Julie Chat API: `POST /api/chat`
+   - Contact Form API: `POST /api/contact`
+
+*(The full `torch` + `Chroma` + `all-MiniLM-L6-v2` backend remains intact inside `backend/` if you also want to run locally or deploy on Render via `render.yaml`.)*

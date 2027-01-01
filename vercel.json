@@ -1,0 +1,8 @@
+{
+  "functions": {
+    "api/*.py": {
+      "includeFiles": "api/chunks.json",
+      "excludeFiles": "backend/**"
+    }
+  }
+}
