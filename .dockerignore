@@ -1,0 +1,10 @@
+backend/.env
+backend/.venv/
+backend/chroma/
+backend/__pycache__/
+backend/data/messages.jsonl
+index.original.html
+.git/
+__pycache__/
+*.pyc
+*.log

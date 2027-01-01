@@ -1,0 +1,17 @@
+# Secrets & environment
+.env
+backend/.env
+
+# Local virtual environment & caches
+.venv/
+backend/.venv/
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*.log
+
+# Runtime generated data & backups
+backend/chroma/
+backend/data/messages.jsonl
+backend/data/*.pdf
+index.original.html
