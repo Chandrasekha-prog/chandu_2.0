@@ -14,4 +14,5 @@ __pycache__/
 backend/chroma/
 backend/data/messages.jsonl
 backend/data/*.pdf
+!backend/data/the_person_behind_the_conversations_final.pdf
 index.original.html

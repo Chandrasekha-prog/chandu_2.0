@@ -5,5 +5,6 @@ __pycache__/
 .venv/
 venv/
 data/*.pdf
+!data/the_person_behind_the_conversations_final.pdf
 *.log
 data/messages.jsonl
