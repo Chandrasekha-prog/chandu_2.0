@@ -1,0 +1,11 @@
+backend/
+.git/
+.github/
+.venv/
+Dockerfile
+.dockerignore
+render.yaml
+index.original.html
+README.md
+*.log
+__pycache__/
